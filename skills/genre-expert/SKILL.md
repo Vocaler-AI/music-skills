@@ -4,7 +4,7 @@ description: "Answers any question about a music genre or subgenre: what it is, 
 license: MIT
 metadata:
   author: Vocaler
-  version: "1.3.0"
+  version: "1.3.1"
   category: music-knowledge
   homepage: https://skills.vocaler.ai/genre-expert/
   repository: https://github.com/Vocaler-AI/music-skills

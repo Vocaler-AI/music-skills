@@ -4,7 +4,7 @@ description: "Checks lyrics for rhyme, syllable count, stress and flow, or finds
 license: MIT
 metadata:
   author: Vocaler
-  version: "1.3.0"
+  version: "1.3.1"
   category: songwriting
   homepage: https://skills.vocaler.ai/rhyme-checker/
   repository: https://github.com/Vocaler-AI/music-skills

@@ -1,11 +1,11 @@
 ---
 name: music-prompt-engineer
-description: "Writes, adapts and fixes prompts for AI music models in the format each one expects: Suno v6, Udio, Google Flow Music (Lyria 3.5), ACE Music and ACE-Step, Mureka, ElevenLabs Eleven Music, MiniMax Music 3 and YuE2. Three workflows: create a prompt from an idea, adapt one to another model, or diagnose a generation that came out wrong and make the smallest useful change. Use when the user wants a prompt for an AI song, says the output is wrong, or wants to move a prompt to another model."
+description: "Writes, adapts and fixes prompts for AI music models in the format each one expects: Suno v6, Udio, Google Flow Music (Lyria 3.5), ACE Music and ACE-Step, Mureka, ElevenLabs Eleven Music, MiniMax Music 3 and YuE2. Three workflows: create a prompt from an idea, adapt one to another model, or diagnose a generation that came out wrong and make the smallest useful change. Use when the user wants a prompt for an AI song, says the output is wrong, or wants to move a prompt to another model. When the request is a feeling, scene or image rather than a genre or style, mood-to-music fits better."
 license: MIT
 compatibility: "Model-aware: Suno v6, Udio, Google Flow Music (Lyria 3.5), ACE Music and ACE-Step, Mureka, ElevenLabs Eleven Music, MiniMax Music 3 and YuE2. Details per model in references/models.md."
 metadata:
   author: Vocaler
-  version: "1.3.0"
+  version: "1.3.1"
   category: ai-music-generation
   homepage: https://skills.vocaler.ai/music-prompt-engineer/
   repository: https://github.com/Vocaler-AI/music-skills

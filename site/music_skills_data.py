@@ -535,7 +535,7 @@ if __name__ == "__main__":
         name="music-prompt-engineer",
         title="Music Prompt Engineer",
         cat="generation",
-        desc="Writes, adapts and fixes prompts for AI music models in the format each one expects: Suno v6, Udio, Google Flow Music (Lyria 3.5), ACE Music and ACE-Step, Mureka, ElevenLabs Eleven Music, MiniMax Music 3 and YuE2. Three workflows: create a prompt from an idea, adapt one to another model, or diagnose a generation that came out wrong and make the smallest useful change. Use when the user wants a prompt for an AI song, says the output is wrong, or wants to move a prompt to another model.",
+        desc="Writes, adapts and fixes prompts for AI music models in the format each one expects: Suno v6, Udio, Google Flow Music (Lyria 3.5), ACE Music and ACE-Step, Mureka, ElevenLabs Eleven Music, MiniMax Music 3 and YuE2. Three workflows: create a prompt from an idea, adapt one to another model, or diagnose a generation that came out wrong and make the smallest useful change. Use when the user wants a prompt for an AI song, says the output is wrong, or wants to move a prompt to another model. When the request is a feeling, scene or image rather than a genre or style, mood-to-music fits better.",
         card="Creates, adapts and fixes prompts for AI music models in each model's own format: Suno v6, Flow Music, ACE, Mureka, ElevenLabs and more.",
         use=[
             "The user wants a prompt for an AI music model.",
@@ -631,7 +631,7 @@ if __name__ == "__main__":
         name="mood-to-music",
         title="Mood to Music",
         cat="generation",
-        desc="Converts a feeling, scene, image, colour or memory into concrete musical choices: tempo, key and mode, instruments, texture, dynamics, and a ready prompt. Use when the user describes a vibe, a moment or an emotion rather than a genre and wants music for it.",
+        desc="Converts a feeling, scene, image, colour or memory into concrete musical choices: tempo, key and mode, instruments, texture, dynamics, and a ready prompt. Use when the user describes a vibe, a moment or an emotion rather than a genre and wants music for it, including when they name the music model (Suno, Udio, ElevenLabs, Lyria, Mureka and others): it writes the prompt in that model's format.",
         card="Converts a feeling, a scene or a picture into tempo, key, instruments and texture, then into a prompt you can generate.",
         use=[
             "The brief is emotional or visual ('rainy Sunday in Lisbon', 'the moment before a race').",

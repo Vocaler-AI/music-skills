@@ -1,11 +1,11 @@
 ---
 name: mood-to-music
-description: "Converts a feeling, scene, image, colour or memory into concrete musical choices: tempo, key and mode, instruments, texture, dynamics, and a ready prompt. Use when the user describes a vibe, a moment or an emotion rather than a genre and wants music for it."
+description: "Converts a feeling, scene, image, colour or memory into concrete musical choices: tempo, key and mode, instruments, texture, dynamics, and a ready prompt. Use when the user describes a vibe, a moment or an emotion rather than a genre and wants music for it, including when they name the music model (Suno, Udio, ElevenLabs, Lyria, Mureka and others): it writes the prompt in that model's format."
 license: MIT
 compatibility: "Model-aware: Suno v6, Udio, Google Flow Music (Lyria 3.5), ACE Music and ACE-Step, Mureka, ElevenLabs Eleven Music, MiniMax Music 3 and YuE2. Details per model in references/models.md."
 metadata:
   author: Vocaler
-  version: "1.3.0"
+  version: "1.3.1"
   category: ai-music-generation
   homepage: https://skills.vocaler.ai/mood-to-music/
   repository: https://github.com/Vocaler-AI/music-skills
