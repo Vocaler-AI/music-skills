@@ -34,6 +34,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from music_skills_data import CATEGORIES, ROADMAP, SKILLS  # noqa: E402
 from music_skills_data import _v  # noqa: E402
 from music_skills_data import COMPAT, MODEL_LIST, MODELS, MODELS_CHECKED, NEXT  # noqa: E402
+from listening_tests import TESTS  # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = pathlib.Path(os.environ.get("PLAY_OUT") or pathlib.Path(__file__).resolve().parent.parent / "public")
@@ -46,7 +47,7 @@ REPO = "https://github.com/Vocaler-AI/music-skills"
 REPO_SLUG = "Vocaler-AI/music-skills"
 VOCALER = "https://vocaler.ai"
 LICENSE = "MIT"
-VERSION = "1.3.0"
+VERSION = "1.3.1"
 NOINDEX = True  # the internal preview; the public build (--site) turns it off
 
 # Category key -> URL slug (the words people search for).
@@ -352,8 +353,32 @@ h3{font-size:17px; margin:0 0 6px; font-weight:600; letter-spacing:-.01em}
 .mt th,.mt td{text-align:left; vertical-align:top; padding:12px 14px; border-bottom:1px solid var(--smoke); color:var(--fg-2)}
 .mt th{font:500 11px var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--fg-3); background:var(--slate)}
 .mt td:first-child{color:var(--fg); font-weight:500; white-space:nowrap}
+.mt[style*="min-width:0"] td:first-child{white-space:normal}
 .tw{overflow-x:auto; border:1px solid var(--smoke); border-radius:var(--r); background:var(--graphite)}
 .mt tr:last-child td{border-bottom:0}
+.lt-brief{border-left:2px solid var(--red); padding-left:14px; color:var(--fg); font-style:italic}
+.lt{display:grid; gap:12px; margin-top:18px}
+.lt-pair{border:1px solid var(--smoke); border-radius:var(--r); background:var(--graphite); padding:14px 16px}
+.lt-pair h3{font:600 15px var(--font); margin:0 0 10px; color:var(--fg)}
+.lt-pair h3 span{font:500 12px var(--mono); color:var(--fg-3); margin-left:6px}
+.lt-sides{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+@media(max-width:620px){.lt-sides{grid-template-columns:minmax(0,1fr)}}
+.lt-side{display:grid; grid-template-columns:auto minmax(0,1fr); gap:4px 10px; align-items:center}
+.lt-play{grid-row:span 2; width:38px; height:38px; border-radius:50%; border:0; display:grid; place-items:center; cursor:pointer; background:var(--slate); color:var(--fg)}
+.lt-side.after .lt-play{background:var(--red); color:#fff}
+.lt-play svg{width:14px; height:14px}
+.lt-lab{font:500 11px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--fg-3); display:flex; justify-content:space-between; gap:8px}
+.lt-bars{display:flex; align-items:center; gap:2px; height:30px; cursor:pointer; position:relative}
+.lt-bars i{flex:1; background:var(--iron); border-radius:1px; min-height:2px}
+.lt-side.after .lt-bars i{background:color-mix(in srgb, var(--red) 45%, var(--iron))}
+.lt-bars i.on{background:var(--fg)}
+.lt-side.after .lt-bars i.on{background:var(--red)}
+.lt-pair details{margin-top:10px; font-size:14px}
+.lt-pair summary{cursor:pointer; color:var(--fg-3)}
+.lt-prompts{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px}
+@media(max-width:620px){.lt-prompts{grid-template-columns:minmax(0,1fr)}}
+.lt-prompts pre{margin:4px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; font:12.5px/1.55 var(--mono); color:var(--fg-2); background:var(--ink); border:1px solid var(--smoke); border-radius:8px; padding:10px; max-height:240px; overflow:auto}
+.lt-prompts b{font:500 11px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--fg-3)}
 .model{border:1px solid var(--smoke); border-radius:var(--r); background:var(--graphite); padding:20px 22px; margin:0 0 14px; scroll-margin-top:80px}
 .model h2{font-size:21px; margin:0 0 4px}
 .model .prod{font:12px var(--mono); color:var(--fg-3); margin:0 0 14px}
@@ -446,6 +471,17 @@ document.addEventListener('click',function(ev){var b=ev.target.closest('.copy');
 var t=b.parentNode.querySelector('code').innerText;var done=function(){var o=b.innerHTML;b.classList.add('ok');b.lastChild.textContent='Copied';
 setTimeout(function(){b.classList.remove('ok');b.innerHTML=o},1600)};
 if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){})}});
+(function(){var sides=document.querySelectorAll('.lt-side');if(!sides.length)return;
+var a=new Audio(),cur=null,P='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>',
+Z='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+function paint(){sides.forEach(function(s){var on=s===cur,f=on&&a.duration?a.currentTime/a.duration:0,bars=s.querySelectorAll('.lt-bars i');
+bars.forEach(function(b,i){b.classList.toggle('on',on&&(i+.5)/bars.length<=f)});
+var btn=s.querySelector('.lt-play');btn.innerHTML=on&&!a.paused?Z:P;btn.setAttribute('aria-label',(on&&!a.paused?'Pause ':'Play ')+s.dataset.name)})}
+function play(s){if(cur===s){a.paused?a.play():a.pause();return}cur=s;a.src=s.dataset.src;a.play().catch(function(){});paint()}
+sides.forEach(function(s){s.querySelector('.lt-play').addEventListener('click',function(){play(s)});
+s.querySelector('.lt-bars').addEventListener('click',function(ev){var r=this.getBoundingClientRect(),f=(ev.clientX-r.left)/r.width;
+if(cur!==s)play(s);var go=function(){if(a.duration)a.currentTime=f*a.duration};a.readyState>0?go():a.addEventListener('loadedmetadata',go,{once:true})})});
+['timeupdate','play','pause'].forEach(function(n){a.addEventListener(n,paint)});a.addEventListener('ended',function(){cur=null;paint()})})();
 """
 
 
@@ -746,6 +782,8 @@ def page_skill(s, md):
       <h2>Example</h2>
       <div class="ex"><div><b>You ask</b><p>{e(req)}</p></div><div class="ans"><b>The agent answers (abridged)</b><p>{e(ans)}</p></div></div>
 
+      {listening_html(s['name'])}
+
       {compat_html(s['name'])}
 
       {f'<h2>What it does, step by step</h2><ol>{steps}</ol>' if steps else ''}
@@ -783,6 +821,41 @@ def page_skill(s, md):
   <div class="grid" style="margin-top:20px">{''.join(card(x) for x in related)}</div></section>
 </div>
 """ + foot()
+
+
+def listening_html(name):
+    t = TESTS.get(name)
+    if not t:
+        return ""
+    play = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>'
+    rows = "".join(f"<tr><td>{e(a)}</td><td>{e(b)}</td><td>{e(c)}</td></tr>" for a, b, c in t["results"])
+
+    def side(p, key, label):
+        x = p[key]
+        bars = "".join(f'<i style="height:{max(6, round(v * 100))}%"></i>' for v in x["curve"])
+        mins = f'{x["duration"] // 60}:{x["duration"] % 60:02d}'
+        return (f'<div class="lt-side {key}" data-src="{PREFIX}/{asset_path(x["audio"])}" data-name="{e(p["provider"])}, {e(label)}">'
+                f'<button class="lt-play" type="button" aria-label="Play {e(p["provider"])}, {e(label)}">{play}</button>'
+                f'<div class="lt-lab"><span>{e(label)}</span><span>{mins}</span></div>'
+                f'<div class="lt-bars" aria-hidden="true">{bars}</div></div>')
+
+    def prompt(x):
+        return f'Style: {x["style"]}\n\nLyrics:\n{x["lyrics"]}'
+    pairs = "".join(
+        f'<div class="lt-pair"><h3>{e(p["provider"])}<span>{e(p["model"])}</span></h3>'
+        f'<div class="lt-sides">{side(p, "before", "v" + t["before_version"])}{side(p, "after", "This version")}</div>'
+        f'<details><summary>Show both prompts</summary><div class="lt-prompts">'
+        f'<div><b>v{t["before_version"]}</b><pre>{e(prompt(p["before"]))}</pre></div>'
+        f'<div><b>This version</b><pre>{e(prompt(p["after"]))}</pre></div></div></details></div>'
+        for p in t["pairs"])
+    return (f'<h2 id="listen">Tested on {len(t["pairs"])} music models</h2>'
+            f'<p>We gave an agent one brief with this skill\'s previous version (v{e(t["before_version"])}) and with this one, '
+            f'then generated both prompts on every model in {e(t["studio"])} ({e(t["date"])}). The bars show how loud each track is over time.</p>'
+            f'<p class="lt-brief">&ldquo;{e(t["brief"])}&rdquo;</p>'
+            f'<div class="tw"><table class="mt" style="min-width:0"><thead><tr><th>Check</th><th>v{e(t["before_version"])}</th><th>This version</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>'
+            f'<div class="lt">{pairs}</div>'
+            f'<p style="font-size:14px;color:var(--fg-3);margin-top:12px">{e(t["note"])}</p>')
 
 
 def works_with(name):

@@ -115,6 +115,18 @@
   ]
  },
  {
+  "id": "mood-to-music-named-model",
+  "skill": "mood-to-music",
+  "prompt": "Music for the last ten minutes of a night drive home, just before sunrise: tired but quietly happy. Instrumental, about two minutes. I'll make it with Suno v6. What do I paste in the Style and Lyrics boxes?",
+  "checks": [
+   "Loads mood-to-music even though a model is named",
+   "Names the mixed emotion (tired but content) with energy and colour, not just 'chill'",
+   "The Lyrics box holds only section tags with instrumental cues ([Instrumental] or [Intro | ...]), no plain words that would be sung",
+   "The emotional journey (quiet start, lift, settling end) appears in the prompt itself, not only in the explanation",
+   "The Style box has no contradictions (an instrument and its absence) and no artist names"
+  ]
+ },
+ {
   "id": "instrument-selector",
   "skill": "instrument-selector",
   "prompt": "What instruments should I use for a Persian-influenced lo-fi beat? I don't want it to sound like a cheap 'world music' preset.",

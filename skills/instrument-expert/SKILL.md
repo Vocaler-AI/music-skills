@@ -4,7 +4,7 @@ description: "Answers questions about instruments: range, tuning, techniques, so
 license: MIT
 metadata:
   author: Vocaler
-  version: "1.3.0"
+  version: "1.3.1"
   category: music-knowledge
   homepage: https://skills.vocaler.ai/instrument-expert/
   repository: https://github.com/Vocaler-AI/music-skills
