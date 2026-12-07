@@ -4,7 +4,7 @@ description: "Answers any question about a music genre or subgenre: what it is, 
 license: MIT
 metadata:
   author: Vocaler
-  version: "1.3.1"
+  version: "1.4.0"
   category: music-knowledge
   homepage: https://skills.vocaler.ai/genre-expert/
   repository: https://github.com/Vocaler-AI/music-skills
@@ -49,6 +49,9 @@ Deliver everything the user asked for in this answer; do not offer to do part of
 - Name the producers who defined the sound alongside the artists, and the neighbourhoods behind the scene.
 - Give a year only when you are sure of it; otherwise give the era ('mid-2010s').
 - Keep neighbouring scenes apart (grime vs UK drill, trap vs drill, house vs techno) and never attach an artist to a scene they are not known for.
+- Describe drum patterns only as precisely as you are sure of, and say which pulse you count in. Trap and drill are both usually around 130-150 BPM felt in half-time, with the main snare or clap on beat 3 of the half-time bar. Original Chicago drill drums sit close to trap; the rhythmically distinct versions are UK and New York drill, where extra syncopated snares and kicks bounce around that backbeat, the hats are swung and skippy (triplet feel), and the 808s slide between notes. If you are unsure of a placement, describe the feel rather than naming beat numbers.
+- Tie a producer or a year to a specific record only when you are certain (who produced it, when it came out); otherwise name the producers who shaped the scene without attaching them to a track. A wrong credit costs more trust than a missing one.
+- When crediting communities, say plainly whose scene it was (for example Black youth on Chicago's South Side, or in south London estates for UK drill) and the social context that shaped the sound.
 - When comparing related genres, describe how each sounded where it started and how later regional versions changed it (e.g. the original city sound vs later variants), so a trait isn't credited to the wrong version.
 
 ## Output format

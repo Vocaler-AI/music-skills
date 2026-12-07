@@ -4,7 +4,7 @@ description: "Checks lyrics for rhyme, syllable count, stress and flow, or finds
 license: MIT
 metadata:
   author: Vocaler
-  version: "1.3.1"
+  version: "1.4.0"
   category: songwriting
   homepage: https://skills.vocaler.ai/rhyme-checker/
   repository: https://github.com/Vocaler-AI/music-skills
@@ -36,7 +36,7 @@ Deliver everything the user asked for in this answer; do not offer to do part of
 
 1. For a rhyme search, use the word's pronunciation in context. Group usable words or phrases by rhyme closeness, and give syllable counts or stress where they affect fit.
 2. For a draft, map end rhymes by section and note internal rhymes that affect the flow. Describe closeness (perfect or near) separately from span (single or multiple syllables).
-3. Count syllables and show natural word stress on the phrases being diagnosed. Use the supplied beat or melody to assess placement. With text alone, compare corresponding phrases and state any pronunciation that changes the diagnosis.
+3. Count syllables (run `scripts/count_syllables.py` if you can run code) and show natural word stress on the phrases being diagnosed. Use the supplied beat or melody to assess placement. With text alone, compare corresponding phrases and state any pronunciation that changes the diagnosis.
 4. Identify whether the problem comes from sound, wording, count or stress placement. Fix that condition at line level. Preserve a working end rhyme when shortening an overlong line, and match the target phrase length when there is one.
 5. Keep the user's stated constraints on meaning, rhyme and rhythm. Show the updated count or rhyme for each fix, and identify any tradeoff outside those constraints.
 
@@ -50,7 +50,7 @@ Deliver everything the user asked for in this answer; do not offer to do part of
 - Verify sound and count as facts; do not claim a line is emotionally strong or weak as if it were measurable. Label taste as an opinion.
 - Match the depth of the review to the request. A count-only request needs counts and relevant pronunciation variants.
 - Be exact about vowels: a perfect rhyme needs the same stressed vowel and everything after it (building / yielding is a slant rhyme, not perfect). Recount every line you change.
-- Write out the syllables of every line you count (grind-ing all night), and count with code if you can. Map internal rhyme chains across bars (night / sight, vision / win it / in it), not only line endings.
+- Count with the bundled script when you can run code: `python3 scripts/count_syllables.py lyrics.txt` (or lyrics on stdin) prints each line's count, the per-word split and a range for words that change with delivery. Without code, write the syllables of every line out (grind-ing all night). Map internal rhyme chains across bars (night / sight, vision / win it / in it), not only line endings.
 - Judge rhyme on the stressed vowels. In rap and most pop, unstressed endings need not match: BUILD-ing / CHIL-dren (same stressed vowel and l) is a standard slant rhyme, not an error. Call a rhyme weak only relative to the style and the rhymes around it, and never 'fix' a working slant rhyme by default.
 
 ## Output format
@@ -76,6 +76,10 @@ For a rhyme search, list usable matches by rhyme closeness instead.
 
 Try 'I left your key in driving rain' (8). The main phrase stresses can fall on LEFT, KEY, DRIV- and RAIN. It keeps the end rhyme and the heavy rain.
 ```
+
+## Bundled files
+
+- `scripts/count_syllables.py`
 
 ## Works well with
 

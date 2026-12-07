@@ -1,10 +1,10 @@
 # Music model reference
 
-What each AI music model expects. Checked 17 Nov 2026. Models change every few months: if the user's model or version is not here, say so and fall back to a model-neutral format.
+What each AI music model expects. Checked 7 Dec 2026. Models change every few months: if the user's model or version is not here, say so and fall back to a model-neutral format.
 
 ## Suno (suno.com)
 
-**Models:** v6 (Pro, Premier) · v6-wild (Pro, Premier; experimental, less predictable) · v6-mini (everyone, incl. free). v4.5, v5 and v5.5 were retired when v6 launched on 9 Sep 2026.
+**Models:** v6 (Pro, Premier) · v6-wild (Pro, Premier; experimental, less predictable) · v6-mini (everyone, incl. free). v4.5, v5 and v5.5 were retired when v6 launched on 9 Sep 2026. Speech (beta since 1 Oct 2026, all plans): spoken voice and original background music generated together as one track.
 
 **Input:** Three boxes: Style, Lyrics, Exclude (plus a title). Section tags and performance cues go in the lyrics, in square brackets.
 
@@ -16,10 +16,11 @@ What each AI music model expects. Checked 17 Nov 2026. Models change every few m
 - v6 can also edit an existing song in plain language (change one section, or one word of a lyric, keeping the rest), build mashups, and take audio, image and video references in one prompt; suggest these before regenerating from scratch.
 - v6 for reliable results, v6-wild for experiments, v6-mini on free plans. Judge on several takes: two takes of one prompt can differ more than two prompts.
 - Describe the sound instead of naming artists.
+- For spoken word over music (podcast intros, ad voice-overs, narrated beds), Suno Speech takes the text, a voice description and a music style; music can be switched off for voice only. It is a beta: accents can drift and pauses can run long, so check takes before using them.
 
 **Rights:** Free plan: no commercial use. Paid plans: commercial use; downloads are capped per plan since Sep 2026.
 
-Sources: [Suno: Introducing v6](https://suno.com/blog/introducing-v6) · [Suno v6 FAQ (official)](https://help.suno.com/en/articles/13924481) · [Suno v6 prompt guide (Variety, Style Influence)](https://hookgenius.app/learn/suno-v6-guide/) · [Suno character limits](https://hookgenius.app/learn/suno-character-limits/)
+Sources: [Suno: Introducing v6](https://suno.com/blog/introducing-v6) · [Suno v6 FAQ (official)](https://help.suno.com/en/articles/13924481) · [Suno v6 prompt guide (Variety, Style Influence)](https://hookgenius.app/learn/suno-v6-guide/) · [Suno character limits](https://hookgenius.app/learn/suno-character-limits/) · [Suno Speech beta](https://www.aimusicpreneur.com/ai-tools-news/suno-speech-beta-spoken-word-music-one-take-launch/)
 
 ## Udio (udio.com)
 

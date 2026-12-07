@@ -4,7 +4,7 @@ description: "Builds an artist identity: positioning, story, visual language, to
 license: MIT
 metadata:
   author: Vocaler
-  version: "1.3.1"
+  version: "1.4.0"
   category: release-and-publishing
   homepage: https://skills.vocaler.ai/artist-branding/
   repository: https://github.com/Vocaler-AI/music-skills

@@ -19,8 +19,12 @@ Field guide
   example   (request, abridged answer)
   vocaler   the single optional line that points at Vocaler
   file      optional: ship an existing SKILL.md body instead of rendering one
-  scripts   optional: {filename: source} bundled under scripts/
+  scripts   optional: {filename: source} bundled under scripts/ (longer ones live in site/scripts/)
 """
+
+import os
+
+SCRIPTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts")
 
 CATEGORIES = [
     ("songwriting", "Songwriting", "Write lyrics, hooks and choruses that sing, and shape them into a song that holds together.", "pencil"),
@@ -134,7 +138,7 @@ Example section labels for a full song
         steps=[
             "For a rhyme search, use the word's pronunciation in context. Group usable words or phrases by rhyme closeness, and give syllable counts or stress where they affect fit.",
             "For a draft, map end rhymes by section and note internal rhymes that affect the flow. Describe closeness (perfect or near) separately from span (single or multiple syllables).",
-            "Count syllables and show natural word stress on the phrases being diagnosed. Use the supplied beat or melody to assess placement. With text alone, compare corresponding phrases and state any pronunciation that changes the diagnosis.",
+            "Count syllables (run `scripts/count_syllables.py` if you can run code) and show natural word stress on the phrases being diagnosed. Use the supplied beat or melody to assess placement. With text alone, compare corresponding phrases and state any pronunciation that changes the diagnosis.",
             "Identify whether the problem comes from sound, wording, count or stress placement. Fix that condition at line level. Preserve a working end rhyme when shortening an overlong line, and match the target phrase length when there is one.",
             "Keep the user's stated constraints on meaning, rhyme and rhythm. Show the updated count or rhyme for each fix, and identify any tradeoff outside those constraints.",
         ],
@@ -147,7 +151,7 @@ Example section labels for a full song
             "Verify sound and count as facts; do not claim a line is emotionally strong or weak as if it were measurable. Label taste as an opinion.",
             "Match the depth of the review to the request. A count-only request needs counts and relevant pronunciation variants.",
             "Be exact about vowels: a perfect rhyme needs the same stressed vowel and everything after it (building / yielding is a slant rhyme, not perfect). Recount every line you change.",
-            "Write out the syllables of every line you count (grind-ing all night), and count with code if you can. Map internal rhyme chains across bars (night / sight, vision / win it / in it), not only line endings.",
+            "Count with the bundled script when you can run code: `python3 scripts/count_syllables.py lyrics.txt` (or lyrics on stdin) prints each line's count, the per-word split and a range for words that change with delivery. Without code, write the syllables of every line out (grind-ing all night). Map internal rhyme chains across bars (night / sight, vision / win it / in it), not only line endings.",
             "Judge rhyme on the stressed vowels. In rap and most pop, unstressed endings need not match: BUILD-ing / CHIL-dren (same stressed vowel and l) is a standard slant rhyme, not an error. Call a rhyme weak only relative to the style and the rhymes around it, and never 'fix' a working slant rhyme by default.",
         ],
         output="""| Line | Syllables | Stress or phrasing | End rhyme |
@@ -162,6 +166,7 @@ For a rhyme search, list usable matches by rhyme closeness instead.""",
             "'Rain' and 'train' rhyme. The line has 11 syllables against a target of 8.\n\nTry 'I left your key in driving rain' (8). The main phrase stresses can fall on LEFT, KEY, DRIV- and RAIN. It keeps the end rhyme and the heavy rain.",
         ),
         vocaler="",
+        scripts={"count_syllables.py": open(os.path.join(SCRIPTS, "count_syllables.py"), encoding="utf-8").read()},
     ),
     dict(
         name="chorus-builder",
@@ -191,7 +196,7 @@ For a rhyme search, list usable matches by rhyme closeness instead.""",
             "Label options by the emotional angle (what the singer feels, wants or admits), not by the technique used.",
             "Land the title line on a strong sound: a rhyme, a held open vowel or a deliberate repeat.",
             "Each option must carry its lift and hook in the lyric itself (a repeated title, a returning line), not only in the explanation.",
-            "Recommend one option and commit to it. Avoid filler rhymes that exist only to rhyme.",
+            "Recommend one option and commit to it. Before recommending, test every option against the user's stated constraint (e.g. 'lift without getting big', 'keep the title', 'fits the verse melody') and recommend the one that meets it best, even if another is catchier; say which constraint decided it. Avoid filler rhymes that exist only to rhyme.",
         ],
         output="""**Chorus**
 [Complete chorus]
@@ -504,9 +509,9 @@ if __name__ == "__main__":
         use=["A song needs a singable version in another language.", "A cover or a bilingual version is planned."],
         inputs=["The lyrics, source and target language, and the melody's syllable counts if known (otherwise count the original).", "What must stay: the title, a hook line, names, the rhyme scheme."],
         steps=[
-            "Count the syllables and mark the stresses of every original line; this is the melody's shape.",
+            "Count the syllables and mark the stresses of every original line, inside the line as well as at the end; this is the melody's shape.",
             "Write a literal translation first, line by line, to fix the meaning.",
-            "Write the singable version: match each line's syllable count (within one, absorbed by a held note) and land stressed syllables where the original's are. Count the way the target language is sung (Spanish and Italian merge vowels across words; Japanese counts morae).",
+            "Write the singable version, then read each line aloud as a sentence: would a native speaker say it? Match each line's syllable count (within one, absorbed by a held note) and land stressed syllables where the original's are. Count the way the target language is sung (Spanish and Italian merge vowels across words; Japanese counts morae).",
             "Keep the title and hook if they translate singably; otherwise find an equivalent that hits the same notes and feeling, and say so.",
             "Keep the rhyme scheme where it comes naturally; never force one at the cost of natural phrasing.",
             "Adapt idioms and cultural references to ones native speakers would use, and list each adaptation.",
@@ -518,6 +523,9 @@ if __name__ == "__main__":
             "Show the sung syllable split for every singable line (with merged vowels joined, e.g. que-da-tes-ta-no-che) and apply merging consistently.",
             "Match line endings: a line that ends on a stressed syllable in the original (END, NIGHT) ends on a stressed syllable in the translation (Spanish words like fi-NAL, a-MOR). Mark stress by the target language's own rules (Spanish É-ra, not e-RA).",
             "Natural word order comes first: never invert a line just to land a stress or rhyme. If a line cannot match the original's stressed ending naturally, say so and offer the closest natural option.",
+            "Every singable line must be a complete, grammatical phrase a native speaker would sing, with its verb. Never drop verbs, articles or prepositions to hit a count, and never leave a string of nouns.",
+            "Aim for the original's exact count. One extra syllable is acceptable only where a held note can be split into two notes; say where. Extra syllables need extra notes: melisma (one syllable stretched over several notes) can absorb a missing syllable, never an extra one. If a line is more than one over, rewrite it shorter.",
+            "Vowels merge across words (sinalefa) only where a word ending in a vowel meets a word starting with a vowel or h + vowel: 'quiero_a-ho-ra' merges, 'pen-sa-mos en' does not. For Spanish lyrics, run `python3 scripts/count_syllables_es.py` on your singable lines when you can run code: it prints the sung syllables, the merges, the count and the stress positions, so you can line them up with the original's.",
         ],
         output="""| Original | Syll. | Literal | Singable | Syll. |
 |----------|-------|---------|----------|-------|
@@ -526,9 +534,10 @@ if __name__ == "__main__":
 **Counting notes:** [vowel merging, morae, held notes]""",
         example=(
             "Translate into Spanish for singing: 'Stay with me tonight' (5 syllables, stress on STAY, ME, NIGHT).",
-            "Literal: 'Quédate conmigo esta noche'. Singable: 'Quédate esta noche' — QUÉ-da-tes-ta-NO-che, 6 sung syllables ('-te es-' merge); stresses land on 1 and 5 like STAY and NIGHT, and the extra 'che' rides the held last note.",
+            "Literal: 'Quédate conmigo esta noche'. Singable: 'Quédate esta noche' — QUÉ-da-tes-ta-NO-che, 6 sung syllables ('-te es-' merge); stresses land on 1 and 5 like STAY and NIGHT, and the held last note splits into two for 'no-che'.",
         ),
         vocaler="",
+        scripts={"count_syllables_es.py": open(os.path.join(SCRIPTS, "count_syllables_es.py"), encoding="utf-8").read()},
     ),
     # ------------------------------------------------------------------ generation
     dict(
@@ -560,6 +569,8 @@ if __name__ == "__main__":
             "Concrete beats poetic: '808 sub bass, sparse trap hi-hats' beats 'deep dark vibes'.",
             "Blend genres on purpose: each influence gets a role (rhythm, harmony, vocal style, production). Never list several genres with no roles; they cancel out.",
             "Give BPM as a number when tempo matters to the brief or the model has a tempo setting; describe the feel in a word (half-time, swung, four-on-the-floor).",
+            "Do not blame tempo for a clash unless you are sure: many genres share a tempo at half or double time (trap at 140 is a 70 half-time pocket). Give a genre's tempo only as a range you are sure of; when unsure, describe the feel and let the user set the number.",
+            "Before you finish, re-read every field against the request: nothing may contradict an attribute the user asked for (no 'instrumental' when they asked for vocals), and in Fix mode count the genres in your rewrite: one primary plus at most two influences, where textures like 'lo-fi' or 'cinematic' count as influences.",
             "Never claim a prompt guarantees a result; models are stochastic.",
             "Use model-specific syntax only for the named model; never mix two models' formats. Ordering advice is model-specific: Suno weights the start of the style box; other models read the whole description.",
             "In lyrics, put performance cues in the model's cue syntax (Suno and most models: [square brackets]; ElevenLabs: {curly braces} for short inline cues); parentheses are for sung backing vocals or vocal sounds.",
@@ -779,6 +790,7 @@ Lyrics: [Intro | solo nylon guitar] [Verse | brushes and upright bass join] [Cho
         ],
         rules=[
             "Remind the creator about rights: music must be owned, licensed or generated under terms that allow commercial use on YouTube; Content ID claims are a real risk with library music.",
+            "Base the rights note on the model the creator actually uses (from `references/models.md`), in one or two plain sentences; do not bring in other models' plans or caps. If their model cannot be used for YouTube, name two or three alternatives that allow it, neutrally, and say what plan each needs.",
             "No vocals or recognisable melodies under speech.",
             "Give workable mix numbers: voice around -16 LUFS integrated (YouTube normalises loud uploads down to about -14), the music bed roughly 15-20 dB lower, and a dynamic EQ or sidechain dipping the music 3-6 dB around 2-4 kHz only while someone speaks, with a slow release so it does not pump.",
             "Write the prompts for the model the user will actually generate with; if their model cannot be used (Udio cannot be downloaded), say which one you wrote them for.",
@@ -932,17 +944,17 @@ Lyrics: [Intro | solo nylon guitar] [Verse | brushes and upright bass join] [Cho
             "If there is an audio file and you can run code, run `python scripts/detect_bpm.py <file>` (needs librosa) and report the estimate.",
             "If the user tapped beats, BPM = 60 / average interval in seconds; drop outliers first.",
             "Check half-time and double-time: a detected 140 might be felt as 70; say which fits the genre.",
-            "For tempo math: one beat = 60000 / BPM ms; a 4/4 bar = 4 beats; dotted = x1.5; triplet = x2/3.",
+            "For tempo math, run `python3 scripts/tempo_math.py <BPM>` or `--taps <seconds...>` when you can run code; it prints every note value correctly labelled. By hand: one beat = 60000 / BPM ms; a 4/4 bar = 4 beats; dotted = x1.5; triplet = x2/3 of the plain note (a 1/8 triplet is a third of a beat, a 1/4 triplet two thirds).",
             "Never invent the BPM of a specific released song from memory; say it needs the audio or a trusted database.",
         ],
         rules=[
             "Show the formula with the numbers.",
             "Round BPM to one decimal place for detection, whole numbers for production choices.",
-            "Show every subdivision you give: 1/4 = 60000/BPM ms, 1/8 = 30000/BPM, dotted 1/8 = 45000/BPM, 1/16 = 15000/BPM, triplet 1/8 = 20000/BPM. Give values at the measured BPM and at the rounded BPM a DAW would use.",
+            "Show every subdivision you give, with its exact label: 1/4 = 60000/BPM ms, 1/8 = 30000/BPM, dotted 1/8 = 45000/BPM, 1/16 = 15000/BPM, 1/4 triplet = 40000/BPM, 1/8 triplet = 20000/BPM. Give values at the measured BPM and at the rounded BPM a DAW would use.",
             "Present half-time and double-time as valid readings of the same taps that depend on the feel, not as errors.",
         ],
         output="""**Tempo:** n BPM (feel: ...) · **Confidence:** ...
-| Note | ms |  (1/4, 1/8, 1/8 dotted, 1/16, 1/4 triplet)
+| Note | ms |  (1/4, 1/8, 1/8 dotted, 1/16, 1/4 triplet, 1/8 triplet)
 **Bar length:** n s""",
         example=(
             "Delay times for 128 BPM?",
@@ -950,6 +962,7 @@ Lyrics: [Intro | solo nylon guitar] [Verse | brushes and upright bass join] [Cho
         ),
         vocaler="",
         scripts={
+            "tempo_math.py": open(os.path.join(SCRIPTS, "tempo_math.py"), encoding="utf-8").read(),
             "detect_bpm.py": '''#!/usr/bin/env python3
 """Estimate the tempo of an audio file.
 
@@ -1097,6 +1110,9 @@ print(f"beats detected: {len(beats)}")
             "Name the producers who defined the sound alongside the artists, and the neighbourhoods behind the scene.",
             "Give a year only when you are sure of it; otherwise give the era ('mid-2010s').",
             "Keep neighbouring scenes apart (grime vs UK drill, trap vs drill, house vs techno) and never attach an artist to a scene they are not known for.",
+            "Describe drum patterns only as precisely as you are sure of, and say which pulse you count in. Trap and drill are both usually around 130-150 BPM felt in half-time, with the main snare or clap on beat 3 of the half-time bar. Original Chicago drill drums sit close to trap; the rhythmically distinct versions are UK and New York drill, where extra syncopated snares and kicks bounce around that backbeat, the hats are swung and skippy (triplet feel), and the 808s slide between notes. If you are unsure of a placement, describe the feel rather than naming beat numbers.",
+            "Tie a producer or a year to a specific record only when you are certain (who produced it, when it came out); otherwise name the producers who shaped the scene without attaching them to a track. A wrong credit costs more trust than a missing one.",
+            "When crediting communities, say plainly whose scene it was (for example Black youth on Chicago's South Side, or in south London estates for UK drill) and the social context that shaped the sound.",
             "When comparing related genres, describe how each sounded where it started and how later regional versions changed it (e.g. the original city sound vs later variants), so a trait isn't credited to the wrong version.",
         ],
         output="""**In one line:** ...
@@ -1159,6 +1175,7 @@ print(f"beats detected: {len(beats)}")
         ],
         rules=["Flag transposing instruments clearly (e.g. B-flat clarinet, alto sax in E-flat).", "Do not quote prices as facts; give rough ranges and say they vary.",
             "Be precise about register zones: lowest notes, the break, the comfortable range, special keys and the true extreme range (for saxophone: palm keys written D6 to F6 or F#6 are standard; altissimo is above that).",
+            "Name the register break where the instrument has one, in written pitch: saxophones break between written C#5 (open, stuffy and unstable) and D5, where the octave key comes in; the clarinet breaks between throat B-flat4 and clarion B4. Avoid fast, quiet passages that cross a break repeatedly. Flute and brass have no single break: give the comfortable range instead.",
             "For wind instruments and voice, give breathing and phrase-length advice and how dynamics behave in each register.",
         ],
         output="""**At a glance:** family · range · tuning
@@ -1188,7 +1205,7 @@ print(f"beats detected: {len(beats)}")
         rules=["Do not rewrite the song unless asked; show at most one example line to illustrate a note.", "Be honest and kind. Vague praise does not help.",
                "Explain every craft term the first time for beginners (e.g. 'show, don't tell', 'prosody').",
                "Separate taste from craft: say 'I'd try' for opinions, and be definite only about things like stress, count and clarity.",
-            "Praise only what is really there: quote the line, never invent details about how it was written, and name rhyme schemes correctly (four lines on one rhyme sound is AAAA).",
+            "Praise only what is really there: quote the line, never invent details about how it was written, and name rhyme schemes by the full rhyme sound, not just the vowel: inside / hide / deny / sky is AABB (inside/hide and deny/sky are the pairs; all four only share the vowel), and AAAA needs four lines that all rhyme with each other. If unsure, describe the pairs instead of naming a scheme.",
             "Call stock phrases what they are (clichés) and say why they lose a listener, in plain words.",
         ],
         output="""**What works:** ...
@@ -1207,7 +1224,7 @@ print(f"beats detected: {len(beats)}")
         title="Cover Art Director",
         cat="publishing",
         desc="Creates cover art concepts and production-ready text-to-image prompts for singles, EPs and albums from song context, lyrics and artist identity: three scored concepts, the best one as a final prompt, a negative prompt and model-specific versions. Use when the user wants cover art, album art, artwork for a release, or a better image prompt for a cover.",
-        card="Reads the song, proposes three scored cover concepts and writes the winner as a production-ready image prompt for GPT, Midjourney or SDXL.",
+        card="Reads the song, scores three cover concepts and writes the winner as a ready prompt for Midjourney, GPT Image, Nano Banana, FLUX, Ideogram or SD.",
         use=[
             "Cover art for a single, EP or album.",
             "Improving a weak cover-art prompt.",
@@ -1219,8 +1236,9 @@ print(f"beats detected: {len(beats)}")
             "Reads the song: core emotion, emotional tension, theme and mood words.",
             "Finds a visual metaphor instead of illustrating lyrics literally.",
             "Writes three different concepts from archetypes (minimal symbolic, cinematic scene, editorial portrait, surreal, abstract texture and more).",
-            "Scores each concept on emotional fit, originality, focal clarity, thumbnail strength and identity fit.",
-            "Turns the winner into a final square image prompt, a negative prompt and versions for GPT Image, Midjourney and SDXL.",
+            "Names the obvious image for the title and genre, and keeps the winner away from it.",
+            "Scores each concept on emotional fit, originality, thumbnail strength, genre fit, artist fit and usability.",
+            "Writes the winner as a square image prompt in the user's model's format (Midjourney, GPT Image, Nano Banana, FLUX, Ideogram, Stable Diffusion), with exclusions where that model reads them.",
         ],
         rules=[
             "Music first: the image comes from the song, not a random style.",
@@ -1362,12 +1380,12 @@ print(f"beats detected: {len(beats)}")
 # What each music model expects. Shipped as references/models.md inside every
 # model-aware skill and rendered as /models/ on the site. Models change every
 # few months: re-check every row and bump MODELS_CHECKED when you do.
-MODELS_CHECKED = "17 Nov 2026"
+MODELS_CHECKED = "7 Dec 2026"
 
 MODELS = [
     dict(
         key="suno", provider="Suno", product="suno.com",
-        models="v6 (Pro, Premier) · v6-wild (Pro, Premier; experimental, less predictable) · v6-mini (everyone, incl. free). v4.5, v5 and v5.5 were retired when v6 launched on 9 Sep 2026.",
+        models="v6 (Pro, Premier) · v6-wild (Pro, Premier; experimental, less predictable) · v6-mini (everyone, incl. free). v4.5, v5 and v5.5 were retired when v6 launched on 9 Sep 2026. Speech (beta since 1 Oct 2026, all plans): spoken voice and original background music generated together as one track.",
         input="Three boxes: Style, Lyrics, Exclude (plus a title). Section tags and performance cues go in the lyrics, in square brackets.",
         limits=[
             "Style 1,000 characters, Lyrics 5,000 (quality drops past about 3,000: sections get rushed), Exclude 1,000, Title 100. Text past a limit is cut silently.",
@@ -1380,12 +1398,14 @@ MODELS = [
             "v6 can also edit an existing song in plain language (change one section, or one word of a lyric, keeping the rest), build mashups, and take audio, image and video references in one prompt; suggest these before regenerating from scratch.",
             "v6 for reliable results, v6-wild for experiments, v6-mini on free plans. Judge on several takes: two takes of one prompt can differ more than two prompts.",
             "Describe the sound instead of naming artists.",
+            "For spoken word over music (podcast intros, ad voice-overs, narrated beds), Suno Speech takes the text, a voice description and a music style; music can be switched off for voice only. It is a beta: accents can drift and pauses can run long, so check takes before using them.",
         ],
         rights="Free plan: no commercial use. Paid plans: commercial use; downloads are capped per plan since Sep 2026.",
         sources=[("Suno: Introducing v6", "https://suno.com/blog/introducing-v6"),
                  ("Suno v6 FAQ (official)", "https://help.suno.com/en/articles/13924481"),
                  ("Suno v6 prompt guide (Variety, Style Influence)", "https://hookgenius.app/learn/suno-v6-guide/"),
-                 ("Suno character limits", "https://hookgenius.app/learn/suno-character-limits/")],
+                 ("Suno character limits", "https://hookgenius.app/learn/suno-character-limits/"),
+                 ("Suno Speech beta", "https://www.aimusicpreneur.com/ai-tools-news/suno-speech-beta-spoken-word-music-one-take-launch/")],
     ),
     dict(
         key="udio", provider="Udio", product="udio.com",

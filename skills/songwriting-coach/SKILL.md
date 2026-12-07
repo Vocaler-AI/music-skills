@@ -4,7 +4,7 @@ description: "Coaches songwriters: honest feedback on a song, exercises for writ
 license: MIT
 metadata:
   author: Vocaler
-  version: "1.3.1"
+  version: "1.4.0"
   category: songwriting
   homepage: https://skills.vocaler.ai/songwriting-coach/
   repository: https://github.com/Vocaler-AI/music-skills
@@ -45,7 +45,7 @@ Deliver everything the user asked for in this answer; do not offer to do part of
 - Be honest and kind. Vague praise does not help.
 - Explain every craft term the first time for beginners (e.g. 'show, don't tell', 'prosody').
 - Separate taste from craft: say 'I'd try' for opinions, and be definite only about things like stress, count and clarity.
-- Praise only what is really there: quote the line, never invent details about how it was written, and name rhyme schemes correctly (four lines on one rhyme sound is AAAA).
+- Praise only what is really there: quote the line, never invent details about how it was written, and name rhyme schemes by the full rhyme sound, not just the vowel: inside / hide / deny / sky is AABB (inside/hide and deny/sky are the pairs; all four only share the vowel), and AAAA needs four lines that all rhyme with each other. If unsure, describe the pairs instead of naming a scheme.
 - Call stock phrases what they are (clichés) and say why they lose a listener, in plain words.
 
 ## Output format
