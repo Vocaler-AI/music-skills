@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Model-aware: Suno v6, Udio, Google Flow Music (Lyria 3.5), ACE Music and ACE-Step, Mureka, ElevenLabs Eleven Music, MiniMax Music 3 and YuE2. Details per model in references/models.md."
 metadata:
   author: Vocaler
-  version: "1.3.1"
+  version: "1.4.0"
   category: ai-music-generation
   homepage: https://skills.vocaler.ai/genre-translator/
   repository: https://github.com/Vocaler-AI/music-skills
@@ -53,7 +53,7 @@ Deliver everything the user asked for in this answer; do not offer to do part of
 
 ## Model compatibility
 
-Some choices here depend on the music model the user generates with. Look for the model and version in the request (for example "Suno v6", "Flow Music", "ElevenLabs", "Mureka O2", "ACE-Step"). What each model expects is in `references/models.md` (checked 17 Nov 2026); read it when a model is named.
+Some choices here depend on the music model the user generates with. Look for the model and version in the request (for example "Suno v6", "Flow Music", "ElevenLabs", "Mureka O2", "ACE-Step"). What each model expects is in `references/models.md` (checked 7 Dec 2026); read it when a model is named.
 
 - Shape the final description for the model: comma-separated descriptors for Suno, Mureka and ACE-Step captions; prose for Flow Music; the three-part form for MiniMax Music 3.
 - Never pass artist names: ElevenLabs and Flow Music reject them outright, the others ignore or filter them.

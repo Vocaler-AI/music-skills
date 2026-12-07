@@ -4,7 +4,7 @@ description: "Finds and works with tempo: estimates BPM from an audio file (with
 license: MIT
 metadata:
   author: Vocaler
-  version: "1.3.1"
+  version: "1.4.0"
   category: music-production
   homepage: https://skills.vocaler.ai/bpm-finder/
   repository: https://github.com/Vocaler-AI/music-skills
@@ -36,21 +36,21 @@ Deliver everything the user asked for in this answer; do not offer to do part of
 1. If there is an audio file and you can run code, run `python scripts/detect_bpm.py <file>` (needs librosa) and report the estimate.
 2. If the user tapped beats, BPM = 60 / average interval in seconds; drop outliers first.
 3. Check half-time and double-time: a detected 140 might be felt as 70; say which fits the genre.
-4. For tempo math: one beat = 60000 / BPM ms; a 4/4 bar = 4 beats; dotted = x1.5; triplet = x2/3.
+4. For tempo math, run `python3 scripts/tempo_math.py <BPM>` or `--taps <seconds...>` when you can run code; it prints every note value correctly labelled. By hand: one beat = 60000 / BPM ms; a 4/4 bar = 4 beats; dotted = x1.5; triplet = x2/3 of the plain note (a 1/8 triplet is a third of a beat, a 1/4 triplet two thirds).
 5. Never invent the BPM of a specific released song from memory; say it needs the audio or a trusted database.
 
 ## Rules
 
 - Show the formula with the numbers.
 - Round BPM to one decimal place for detection, whole numbers for production choices.
-- Show every subdivision you give: 1/4 = 60000/BPM ms, 1/8 = 30000/BPM, dotted 1/8 = 45000/BPM, 1/16 = 15000/BPM, triplet 1/8 = 20000/BPM. Give values at the measured BPM and at the rounded BPM a DAW would use.
+- Show every subdivision you give, with its exact label: 1/4 = 60000/BPM ms, 1/8 = 30000/BPM, dotted 1/8 = 45000/BPM, 1/16 = 15000/BPM, 1/4 triplet = 40000/BPM, 1/8 triplet = 20000/BPM. Give values at the measured BPM and at the rounded BPM a DAW would use.
 - Present half-time and double-time as valid readings of the same taps that depend on the feel, not as errors.
 
 ## Output format
 
 ```markdown
 **Tempo:** n BPM (feel: ...) · **Confidence:** ...
-| Note | ms |  (1/4, 1/8, 1/8 dotted, 1/16, 1/4 triplet)
+| Note | ms |  (1/4, 1/8, 1/8 dotted, 1/16, 1/4 triplet, 1/8 triplet)
 **Bar length:** n s
 ```
 
@@ -66,6 +66,7 @@ Deliver everything the user asked for in this answer; do not offer to do part of
 
 ## Bundled files
 
+- `scripts/tempo_math.py`
 - `scripts/detect_bpm.py`
 
 ## Works well with

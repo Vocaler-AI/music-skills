@@ -1,3 +1,23 @@
+# Skill ratings, v1.4.0 (updated skills)
+
+Measured 7 Dec 2026 with `tests/run.py` on the 11 cases of the 10 skills changed in v1.4.0 (Sonnet agent, Opus judge, two runs each). "Before" is v1.3.1 re-run on the same day with the same models, so model drift does not count as improvement. Single runs vary by about ±1.5.
+
+| Skill | Rating (0-10) | Craft (1-5) | Before | Change | Runs | Routed | Main remaining issue |
+|---|---|---|---|---|---|---|---|
+| songwriting-coach | 9.0 | 4.0 | 8.5 | +0.5 | 2 | 2/2 | Be honest about line 4 too |
+| bpm-finder | 8.1 | 4.0 | 7.2 | +0.9 | 2 | 2/2 | Add a one-line note that the taps may sit on half or double the true pulse (~57 or ~229 BPM), and give the mat |
+| cover-art-director | 8.1 | 4.0 | 7.8 | +0.3 | 2 | 2/2 | Make the handmade quality read at thumbnail size, for example with bold torn or cut edges, visible tape, a har |
+| instrument-expert | 8.1 | 4.0 | 6.8 | +1.3 | 2 | 2/2 | Add breathing guidance, such as keeping phrases to about 4–8 bars at moderate tempo and writing in breath rest |
+| music-prompt-engineer | 8.0 | 3.2 | 8.5 | -0.5 | 4 | 4/4 | Make the rewrite follow the answer's own rule: dark trap as the main genre with only two influences that have  |
+| chorus-builder | 7.8 | 4.0 | 7.8 | +0.0 | 2 | 2/2 | Option B's last line just repeats the hook |
+| genre-expert | 7.6 | 3.5 | 5.3 | +2.3 | 2 | 2/2 | Fix the 808 guidance in 'Make it': 'static sliding' contradicts itself |
+| youtube-background-music | 7.3 | 3.5 | 7.1 | +0.2 | 2 | 2/2 | Remove the stray Chinese text and the unusable Exclude terms, and cut the climax cue back to a version that si |
+| rhyme-checker | 7.2 | 3.0 | 6.5 | +0.8 | 2 | 2/2 | Judge flow by where the stressed syllables land on the beats, not by raw syllable count |
+| lyric-translator | 6.8 | 3.0 | 5.7 | +1.1 | 2 | 2/2 | Rewrite line 2 as a grammatical line that puts stress on beat one and ends on a stressed syllable, such as 'LO |
+All 10 skills: average 7.80. The 10 skills that existed before: 7.11 -> 7.80 (+0.69).
+
+The v1.3.0 ratings for all 32 skills follow.
+
 # Skill ratings, v1.3.0
 
 Measured 18 Nov 2026 with `tests/run.py`: each case run in Claude Code (Sonnet) with all skills installed, graded by a separate judge (Opus). Each rating averages two runs; "Before" is v1.2.0 on the same cases, also two runs. Single runs vary by about ±1.5, so differences under 1 point are within noise. Ratings judge written answers, not generated audio.

@@ -4,7 +4,7 @@ description: "Prepares and checks release metadata for distribution: titles and 
 license: MIT
 metadata:
   author: Vocaler
-  version: "1.3.1"
+  version: "1.4.0"
   category: release-and-publishing
   homepage: https://skills.vocaler.ai/music-metadata/
   repository: https://github.com/Vocaler-AI/music-skills

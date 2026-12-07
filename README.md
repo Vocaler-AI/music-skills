@@ -18,7 +18,7 @@ Other harnesses: https://skills.vocaler.ai/install/
 ## Model compatibility
 
 Most skills work the same with any music model. The model-aware ones (marked below) ship with
-`references/models.md`, which covers Suno v6, Udio, Google Flow Music (Lyria 3.5), ACE Music and ACE-Step, Mureka, ElevenLabs Eleven Music, MiniMax Music 3 and YuE2 (checked 17 Nov 2026),
+`references/models.md`, which covers Suno v6, Udio, Google Flow Music (Lyria 3.5), ACE Music and ACE-Step, Mureka, ElevenLabs Eleven Music, MiniMax Music 3 and YuE2 (checked 7 Dec 2026),
 and adapt to the named model where it affects the task. The prompt engineer and song formatter
 produce model-specific formats. Comparison: https://skills.vocaler.ai/models/
 
@@ -80,7 +80,7 @@ produce model-specific formats. Comparison: https://skills.vocaler.ai/models/
 
 | Skill | What it does |
 |---|---|
-| [cover-art-director](skills/cover-art-director/SKILL.md) | Reads the song, proposes three scored cover concepts and writes the winner as a production-ready image prompt for GPT, Midjourney or SDXL. |
+| [cover-art-director](skills/cover-art-director/SKILL.md) | Reads the song, scores three cover concepts and writes the winner as a ready prompt for Midjourney, GPT Image, Nano Banana, FLUX, Ideogram or SD. |
 | [music-metadata](skills/music-metadata/SKILL.md) | Prepares release metadata that distributors accept: titles, artist formatting, credits, genres, codes and explicit flags, checked against store style rules. |
 | [release-checklist](skills/release-checklist/SKILL.md) | A dated, step-by-step release plan: what to upload when, pitching deadlines, assets to prepare and the promotion that follows release day. |
 | [artist-branding](skills/artist-branding/SKILL.md) | Builds an artist identity: positioning, story, visual language, tone of voice and bios, so every release and post looks like the same artist. |

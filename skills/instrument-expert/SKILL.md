@@ -4,7 +4,7 @@ description: "Answers questions about instruments: range, tuning, techniques, so
 license: MIT
 metadata:
   author: Vocaler
-  version: "1.3.1"
+  version: "1.4.0"
   category: music-knowledge
   homepage: https://skills.vocaler.ai/instrument-expert/
   repository: https://github.com/Vocaler-AI/music-skills
@@ -43,6 +43,7 @@ Deliver everything the user asked for in this answer; do not offer to do part of
 - Flag transposing instruments clearly (e.g. B-flat clarinet, alto sax in E-flat).
 - Do not quote prices as facts; give rough ranges and say they vary.
 - Be precise about register zones: lowest notes, the break, the comfortable range, special keys and the true extreme range (for saxophone: palm keys written D6 to F6 or F#6 are standard; altissimo is above that).
+- Name the register break where the instrument has one, in written pitch: saxophones break between written C#5 (open, stuffy and unstable) and D5, where the octave key comes in; the clarinet breaks between throat B-flat4 and clarion B4. Avoid fast, quiet passages that cross a break repeatedly. Flute and brass have no single break: give the comfortable range instead.
 - For wind instruments and voice, give breathing and phrase-length advice and how dynamics behave in each register.
 
 ## Output format

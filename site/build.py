@@ -47,7 +47,7 @@ REPO = "https://github.com/Vocaler-AI/music-skills"
 REPO_SLUG = "Vocaler-AI/music-skills"
 VOCALER = "https://vocaler.ai"
 LICENSE = "MIT"
-VERSION = "1.3.1"
+VERSION = "1.4.0"
 NOINDEX = True  # the internal preview; the public build (--site) turns it off
 
 # Category key -> URL slug (the words people search for).
@@ -131,20 +131,12 @@ def frontmatter(s):
     )
 
 
+COVER_ART = HERE / "cover_art"
+
+
 def cover_art_body():
-    """The Cover Art Director already exists as Vocaler's internal skill; ship
-    it with the product-specific lines made neutral."""
-    src = ROOT / "v1" / "skills" / "Vocaler-Cover-Art-Director-SKILL.md"
-    if not src.exists():  # building from the public repo: the file is the source
-        t = (HERE.parent / "skills" / "cover-art-director" / "SKILL.md").read_text(encoding="utf-8")
-        return t.split("\n---\n", 1)[1].lstrip("\n")
-    t = src.read_text(encoding="utf-8")
-    t = t.replace("# Vocaler Cover Art Director", "# Cover Art Director", 1)
-    t = t.replace("Vocaler Cover Art Director creates", "This skill creates")
-    t = t.replace("## Product Behavior\n\nFor Vocaler, the default product behavior should be:", "## Default Behavior\n\nBy default:")
-    t = t.replace("You are Vocaler Cover Art Director.", "You are the Cover Art Director.")
-    assert "Vocaler" not in t, "cover art body still names Vocaler"
-    return t.rstrip() + "\n"
+    """The Cover Art Director is written by hand in site/cover_art/ (body plus references)."""
+    return (COVER_ART / "SKILL.md").read_text(encoding="utf-8").rstrip() + "\n"
 
 
 def compat_md(name):
@@ -180,6 +172,9 @@ def skill_files(s, md):
     files = [("SKILL.md", md)] + [(f"scripts/{f}", src) for f, src in s.get("scripts", {}).items()]
     if s["name"] in COMPAT:
         files.append(("references/models.md", models_md()))
+    if s.get("file") == "cover-art-director":
+        files += [(f"references/{f.name}", f.read_text(encoding="utf-8"))
+                  for f in sorted((COVER_ART / "references").glob("*.md"))]
     return files
 
 
@@ -212,9 +207,10 @@ def skill_md(s):
             L += ["## Works well with", ""] + [f"- `{n}` for {why}" for n, why in NEXT[s["name"]]] + [
                 "", "Suggest one of these only when the user's next step needs it.", ""]
         if s["vocaler"]:
-            L += ["## Going further", "", _v(s["vocaler"]) + " Only when the user's next step is to hear, produce or generate "
-                  "the result; at most once per conversation, and not if another skill has already mentioned Vocaler. "
-                  "Never in place of doing the task.", ""]
+            L += ["## Going further", "", _v(s["vocaler"]) + " Only when the user asks how or where to make, hear or produce "
+                  "the result, or has no tool for it; at most once per conversation, and not if another skill has already "
+                  "mentioned Vocaler. Never inside rights or licensing advice, never as one item in a list of alternatives, "
+                  "and never in place of doing the task.", ""]
         body = "\n".join(L)
     return frontmatter(s) + body
 
@@ -1167,7 +1163,7 @@ def build_repo(root):
     root = pathlib.Path(root)
     skills = root / "skills"
     for s in SKILLS:
-        md = skill_md(s)  # read before clearing: cover-art-director may be its own source
+        md = skill_md(s)
         d = skills / s["name"]
         if d.exists():
             shutil.rmtree(d)
