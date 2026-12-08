@@ -6,6 +6,9 @@ agent that reads skills. For any other chatbot, paste the `SKILL.md` into its in
 
 Website: https://skills.vocaler.ai/
 
+AI music news: [Vocaler Pulse](https://pulse.vocaler.ai/?utm_source=music-skills&utm_medium=referral&utm_campaign=readme), new models,
+releases and tools as they land.
+
 ## Install
 
 ```bash
