@@ -46,6 +46,7 @@ BASE = "https://skills.vocaler.ai"
 REPO = "https://github.com/Vocaler-AI/music-skills"
 REPO_SLUG = "Vocaler-AI/music-skills"
 VOCALER = "https://vocaler.ai"
+PULSE = "https://pulse.vocaler.ai"  # Vocaler Pulse: AI music news
 LICENSE = "MIT"
 VERSION = "1.4.0"
 NOINDEX = True  # the internal preview; the public build (--site) turns it off
@@ -104,8 +105,8 @@ def inline(text):
     return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", e(text))
 
 
-def utm(campaign, path=""):
-    return f"{VOCALER}{path}?utm_source=music-skills&amp;utm_medium=referral&amp;utm_campaign={campaign}"
+def utm(campaign, path="", site=VOCALER):
+    return f"{site}{path}?utm_source=music-skills&amp;utm_medium=referral&amp;utm_campaign={campaign}"
 
 
 # ---------------------------------------------------------------- SKILL.md
@@ -547,6 +548,7 @@ def head(title, desc, path, ld, og_type="website", indexable=True):
     <a class="hide-s" href="{PREFIX}/#catalogue">Skills</a>
     <a class="hide-s" href="{PREFIX}/models/">Models</a>
     <a class="hide-s" href="{PREFIX}/install/">Install</a>
+    <a class="hide-s" href="{utm('nav', '/', PULSE)}">AI Music News</a>
     <a href="{REPO}" rel="noopener">{icon("github", 16)} <span class="hide-s">GitHub</span></a>
     <a class="cta" href="{utm('nav')}">Try Vocaler</a>
   </nav>
@@ -562,7 +564,7 @@ def foot():
   <div><a class="brand" href="{utm('footer')}">{MARK}<span>Vocaler</span></a>
   <p style="margin:10px 0 0">Open-source music skills for AI agents, made by <a href="{utm('footer')}">Vocaler</a>. {LICENSE} licensed.</p></div>
   <nav aria-label="Categories">{cats}</nav>
-  <nav aria-label="Project"><a href="{PREFIX}/models/">Models</a><a href="{PREFIX}/install/">Install</a><a href="{REPO}" rel="noopener">GitHub</a><a href="{REPO}/blob/main/CONTRIBUTING.md" rel="noopener">Contribute</a><a href="{utm('footer')}">vocaler.ai</a></nav>
+  <nav aria-label="Project"><a href="{PREFIX}/models/">Models</a><a href="{PREFIX}/install/">Install</a><a href="{REPO}" rel="noopener">GitHub</a><a href="{REPO}/blob/main/CONTRIBUTING.md" rel="noopener">Contribute</a><a href="{utm('footer', '/', PULSE)}">AI Music News</a><a href="{utm('footer')}">vocaler.ai</a></nav>
 </div></footer>
 <script>{JS}</script>
 </body>
@@ -913,7 +915,7 @@ def page_models():
   <section class="sec" style="padding-top:40px"><h2>Model-aware skills</h2>
   <p style="color:var(--fg-2);margin:0 0 20px">These skills ship with this reference as <code>references/models.md</code>. All other skills work the same with any model.</p>
   <div class="grid">{aware}</div></section>
-  <p style="color:var(--fg-3);font-size:13.5px;margin-top:28px">Spotted something out of date? <a href="{REPO}/issues" rel="noopener">Open an issue</a>.</p>
+  <p style="color:var(--fg-3);font-size:13.5px;margin-top:28px">Spotted something out of date? <a href="{REPO}/issues" rel="noopener">Open an issue</a>. For model launches as they happen, follow <a href="{utm('models', '/', PULSE)}">Vocaler Pulse, AI music news</a>.</p>
   {band_small('models', 'Vocaler runs several music models in one place, with cover art and video for every track.')}
 </div>
 """ + foot()
@@ -963,6 +965,9 @@ def readme():
         "agent that reads skills. For any other chatbot, paste the `SKILL.md` into its instructions.",
         "",
         f"Website: {BASE}/",
+        "",
+        f"AI music news: [Vocaler Pulse]({PULSE}/?utm_source=music-skills&utm_medium=referral&utm_campaign=readme), new models,",
+        "releases and tools as they land.",
         "",
         "## Install",
         "",
